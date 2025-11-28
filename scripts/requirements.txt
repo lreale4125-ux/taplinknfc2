@@ -1,0 +1,6 @@
+
+numpy
+qrcode
+trimesh
+networkx
+scipy
