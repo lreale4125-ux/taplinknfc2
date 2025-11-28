@@ -23,11 +23,9 @@ exports.getLinks = (req, res) => {
 
 exports.getAnalytics = (req, res) => {
     const { linkId } = req.params;
-    // Verifica accesso
     const link = db.prepare('SELECT id FROM links WHERE id = ? AND company_id = ?').get(linkId, req.user.company_id);
     if(!link) return res.status(403).json({error: "Accesso negato"});
 
-    // Dati mock per evitare crash se tabelle vuote, implementare query reali
     const stats = db.prepare('SELECT COUNT(*) as total FROM analytics WHERE link_id = ?').get(linkId);
     const recent = db.prepare('SELECT city, country, last_seen, device_type FROM analytics WHERE link_id = ? ORDER BY last_seen DESC LIMIT 10').all(linkId);
     
