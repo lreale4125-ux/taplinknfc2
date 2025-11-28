@@ -1,7 +1,6 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 
-// Risolvi il path assoluto
 const dbPath = process.env.DATABASE_PATH 
   ? path.resolve(process.env.DATABASE_PATH)
   : path.join(__dirname, '../../database.db');
@@ -12,7 +11,8 @@ const db = new Database(dbPath, {
   verbose: process.env.NODE_ENV === 'development' ? console.log : null 
 });
 
-// Ottimizzazioni WAL (Write-Ahead Logging) per concorrenza
+// Performance tuning
 db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
 
 module.exports = db;
